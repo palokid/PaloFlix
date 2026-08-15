@@ -21,7 +21,7 @@ export default function App() {
             onSelect={(value: Page) => setPage(value)}
           />
         </div>
-        <div className="min-w-0 items-stretch w-full h-full">
+        <div className="flex flex-col min-w-0 items-stretch w-full flex-1">
           {page === "home" && <HomePage />}
           {page === "movies" && <MoviesPage />}
           {page === "tv-series" && <TvSeriesPage />}

@@ -16,10 +16,13 @@ interface NavigationBarProps {
 export default function NavigationBar({ page, onSelect }: NavigationBarProps) {
   return (
     <nav
-      className="fixed inset-y-0 left-0 flex flex-row lg:flex-col justify-between items-center lg:h-full lg:w-15 w-full h-15
-      bg-dark-surface rounded-b-xl lg:min-h-full lg:py-8 p-3 lg:rounded-xl"
+      className="fixed inset-y-0 left-0 flex flex-row lg:flex-col justify-between items-center lg:h-full lg:w-15 w-full h-15 z-99999
+      bg-dark-surface rounded-b-xl lg:min-h-full lg:py-8 p-3 lg:rounded-r-xl"
     >
-      <MdMovieCreation className="text-accent hover:text-accent-hover size-10 transition-all ease-in-out" />
+      <MdMovieCreation
+        className="text-accent hover:text-accent-hover size-10 transition-all ease-in-out"
+        onClick={() => onSelect("home")}
+      />
       <div
         className="flex flex-row lg:flex-col justify-start items-center gap-5 *:size-7
           *:tranistion-all *:ease-in-out *:cursor-pointer"
