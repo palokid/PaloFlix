@@ -1,18 +1,15 @@
 import { useState } from "react";
-import MEDIA_COLLECTION from "../data/sample";
 import SearchBar from "./SearchBar";
 import type { MediaItem } from "../types/types";
 import MediaDetails from "./MediaDetails";
 import TrendingTrack from "./TrendingTrack";
-import useSearchEngine from "../hooks/useSearchEngine";
 import FeedTrack from "./FeedTrack";
 import SearchWidget from "./SearchWidget";
+import useInputHandler from "../hooks/useInputHandler";
+import getQueryUrl from "../functions/getQueryUrl";
 
 export default function HomePage() {
-  const { query, onSearch, searchResult } = useSearchEngine([
-    ...MEDIA_COLLECTION.feed,
-    ...MEDIA_COLLECTION.trending,
-  ]);
+  const [query, setQuery] = useInputHandler();
   const [currentMedia, setCurrentMedia] = useState<MediaItem | null>(null);
 
   return (
@@ -25,18 +22,22 @@ export default function HomePage() {
       ) : (
         <div className="flex flex-col gap-5 flex-1 w-full p-3">
           <SearchBar
+            query={query}
             placeholder="Search for Movies or TV series"
-            onSearch={onSearch}
+            onSearch={(value: string) => setQuery(value)}
           />
           {query ? (
             <SearchWidget
+              type={"multi"}
               query={query}
-              searchResult={searchResult}
+              queryUrl={getQueryUrl(query, "multi")}
               onSelect={(item: MediaItem) => setCurrentMedia(item)}
             />
           ) : (
             <>
-              <TrendingTrack onSelect={setCurrentMedia} />
+              <TrendingTrack
+                onSelect={(item: MediaItem) => setCurrentMedia(item)}
+              />
               <FeedTrack
                 onSelect={(item: MediaItem) => setCurrentMedia(item)}
               />

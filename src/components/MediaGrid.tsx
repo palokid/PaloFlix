@@ -14,15 +14,15 @@ export default function MediaGrid({ data, onSelect }: MediaGridProps) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
       {data.map((movie) => {
-        if (storedMedia.find((value) => value.imdbID === movie.imdbID)) {
-          movie.isBookmarked = true;
+        if (storedMedia.find((value) => value.id === movie.id)) {
+          movie.is_bookmarked = true;
         }
 
         return (
           <MediaCard
             data={movie}
             type="feed"
-            key={movie.imdbID}
+            key={movie.id}
             onSave={() => saveStoredMedia(movie)}
             onSelect={() => onSelect(movie)}
           />

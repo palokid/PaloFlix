@@ -17,13 +17,11 @@ export default function useLocalStorage() {
   }, [storedMedia]);
 
   function saveStoredMedia(media: MediaItem) {
-    if (media.isBookmarked) {
-      media.isBookmarked = false;
-      setStoredMedia((items) =>
-        items.filter((item) => item.imdbID != media.imdbID),
-      );
+    if (media.is_bookmarked) {
+      media.is_bookmarked = false;
+      setStoredMedia((items) => items.filter((item) => item.id != media.id));
     } else {
-      media.isBookmarked = true;
+      media.is_bookmarked = true;
       setStoredMedia((items) => [...items, media]);
     }
   }
