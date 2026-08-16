@@ -2,11 +2,10 @@ import { useState } from "react";
 import HomePage from "./HomePage";
 import NavigationBar from "./NavigationBar";
 import type { Page } from "../types/types";
-import MoviesPage from "./MoviesPage";
-import TvSeriesPage from "./TvSeriesPage";
 import BookmarksPage from "./BookmarksPage";
 import useLocalStorage from "../hooks/useLocalStorage";
 import { AppContext } from "../contexts/AppContext";
+import MediaBrowser from "./MediaBrowser";
 
 export default function App() {
   const [page, setPage] = useState<Page>("home");
@@ -23,8 +22,12 @@ export default function App() {
         </div>
         <div className="flex flex-col min-w-0 items-stretch w-full flex-1">
           {page === "home" && <HomePage />}
-          {page === "movies" && <MoviesPage />}
-          {page === "tv-series" && <TvSeriesPage />}
+          {page === "movies" && (
+            <MediaBrowser type="movie" placeholder="Search for Movies" />
+          )}
+          {page === "tv-series" && (
+            <MediaBrowser type="series" placeholder="Search for TV Series" />
+          )}
           {page === "bookmarks" && <BookmarksPage />}
         </div>
       </div>

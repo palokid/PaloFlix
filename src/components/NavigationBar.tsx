@@ -25,7 +25,7 @@ export default function NavigationBar({ page, onSelect }: NavigationBarProps) {
       />
       <div
         className="flex flex-row lg:flex-col justify-start items-center gap-5 *:size-7
-          *:tranistion-all *:ease-in-out *:cursor-pointer"
+          *:tranistion-all *:ease-out *:cursor-pointer"
       >
         <HiViewGrid
           onClick={() => onSelect("home")}
@@ -45,8 +45,8 @@ export default function NavigationBar({ page, onSelect }: NavigationBarProps) {
         />
       </div>
       <img
-        src="./public/user-logo.png"
-        className="size-7 rounded-full border-2 border-white"
+        src="/user-logo.png"
+        className="size-10 rounded-full border-2 border-white"
       />
     </nav>
   );

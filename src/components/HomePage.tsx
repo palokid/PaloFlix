@@ -1,14 +1,18 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import MEDIA_COLLECTION from "../data/sample";
-import MediaGrid from "./MediaGrid";
 import SearchBar from "./SearchBar";
-import { AppContext } from "../contexts/AppContext";
 import type { MediaItem } from "../types/types";
 import MediaDetails from "./MediaDetails";
 import TrendingTrack from "./TrendingTrack";
+import useSearchEngine from "../hooks/useSearchEngine";
+import FeedTrack from "./FeedTrack";
+import SearchWidget from "./SearchWidget";
 
 export default function HomePage() {
-  const { saveStoredMedia } = useContext(AppContext);
+  const { query, onSearch, searchResult } = useSearchEngine([
+    ...MEDIA_COLLECTION.feed,
+    ...MEDIA_COLLECTION.trending,
+  ]);
   const [currentMedia, setCurrentMedia] = useState<MediaItem | null>(null);
 
   return (
@@ -17,20 +21,27 @@ export default function HomePage() {
         <MediaDetails
           data={currentMedia}
           onClose={() => setCurrentMedia(null)}
-          onSave={() => saveStoredMedia(currentMedia)}
         />
       ) : (
-        <div className="flex flex-col gap-5 h-full w-full p-3">
-          <SearchBar placeholder="Search for Movies or TV series" />
-          <TrendingTrack onSelect={setCurrentMedia} />
-          <div className="flex flex-col justify-center items-stretch gap-4 w-full h-full">
-            <span className="text-white text-2xl">Recommended for you</span>
-            <MediaGrid
-              data={MEDIA_COLLECTION.feed}
-              onSaveData={saveStoredMedia}
-              onSelect={setCurrentMedia}
+        <div className="flex flex-col gap-5 flex-1 w-full p-3">
+          <SearchBar
+            placeholder="Search for Movies or TV series"
+            onSearch={onSearch}
+          />
+          {query ? (
+            <SearchWidget
+              query={query}
+              searchResult={searchResult}
+              onSelect={(item: MediaItem) => setCurrentMedia(item)}
             />
-          </div>
+          ) : (
+            <>
+              <TrendingTrack onSelect={setCurrentMedia} />
+              <FeedTrack
+                onSelect={(item: MediaItem) => setCurrentMedia(item)}
+              />
+            </>
+          )}
         </div>
       )}
     </div>

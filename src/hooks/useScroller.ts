@@ -1,13 +1,21 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function useScroller() {
+  const [isPaused, setIsPaused] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const target = ref.current;
     if (!target) return;
 
-    function scroll(e: globalThis.WheelEvent) {
+    function onAutoScroll() {
+      if (!target) return;
+      if (!isPaused) {
+        target.scrollLeft += 1;
+      }
+    }
+    function onScroll(e: globalThis.WheelEvent) {
+      if (!target) return;
       e.preventDefault();
 
       target.scrollBy({
@@ -16,9 +24,13 @@ export default function useScroller() {
       });
     }
 
-    target.addEventListener("wheel", scroll, { passive: false });
-    return () => target.removeEventListener("wheel", scroll);
-  }, [ref]);
+    const timeout = setInterval(onAutoScroll, 20);
+    target.addEventListener("wheel", onScroll, { passive: false });
+    return () => {
+      target.removeEventListener("wheel", onScroll);
+      clearInterval(timeout);
+    };
+  }, [ref, isPaused]);
 
-  return { ref };
+  return { ref, setIsPaused };
 }

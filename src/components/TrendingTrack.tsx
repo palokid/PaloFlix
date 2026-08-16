@@ -11,13 +11,15 @@ interface TrendingTrackProps {
 
 export default function TrendingTrack({ onSelect }: TrendingTrackProps) {
   const { storedMedia, saveStoredMedia } = useContext(AppContext);
-  const { ref } = useScroller();
+  const { ref, setIsPaused } = useScroller();
 
   return (
     <div className="flex flex-col justify-center items-start gap-4 w-full">
       <span className="text-white text-2xl">Trending</span>
       <div
-        className="flex flex-row overflow-x-auto gap-5 w-full items-stretch p-3"
+        className="flex flex-row overflow-x-auto gap-5 w-full items-stretch p-3 rounded-2xl"
+        onPointerEnter={() => setIsPaused(true)}
+        onPointerLeave={() => setIsPaused(false)}
         ref={ref}
       >
         {MEDIA_COLLECTION.trending.map((item) => {

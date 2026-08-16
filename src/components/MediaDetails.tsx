@@ -6,20 +6,19 @@ import type { MediaItem } from "../types/types";
 import GenreTag from "./GenreTag";
 import { MdBookmark, MdBookmarkBorder } from "react-icons/md";
 import useAnimationUnmount from "../hooks/useAnimationUnmount";
+import { useContext } from "react";
+import { AppContext } from "../contexts/AppContext";
 
 interface MediaDetailsProps {
   data: MediaItem;
   onClose: () => void;
-  onSave: () => void;
 }
 
-export default function MediaDetails({
-  data,
-  onClose,
-  onSave,
-}: MediaDetailsProps) {
+export default function MediaDetails({ data, onClose }: MediaDetailsProps) {
+  const { saveStoredMedia } = useContext(AppContext);
   const { isClosing, onClosing, handleAnimationEnd } =
     useAnimationUnmount(onClose);
+
   return (
     <div
       className={`flex flex-col flex-1 w-full lg:justify-center items-stretch relative rounded-2xl overflow-hidden
@@ -63,10 +62,7 @@ export default function MediaDetails({
         <p className="text-white text-md lg:text-2xl">{data.Plot}</p>
         <div className="flex flex-row justify-between items-center w-full">
           <div className="flex flex-col justify-center items-center gap-2">
-            <img
-              src="../../public/imdb_logo.webp"
-              className="h-6 lg:h-8 aspect-video"
-            />
+            <img src="/imdb_logo.webp" className="h-6 lg:h-8 aspect-video" />
             <div className="flex flex-col justify-center items-center">
               <FaStar className="size-6 lg:size-8 text-yellow-500" />
               <span className="text-white text-xs lg:text-base">
@@ -80,13 +76,13 @@ export default function MediaDetails({
               <MdBookmark
                 className={`text-white bg-black/50 size-10 lg:size-15 rounded-full p-2 cursor-pointer border border-white
                   ${data.isBookmarked ? "animate-fade-in" : "animate-fade-out"}`}
-                onClick={onSave}
+                onClick={() => saveStoredMedia(data)}
               />
             ) : (
               <MdBookmarkBorder
                 className={`text-white bg-black/50 size-10 lg:size-15 rounded-full p-2 cursor-pointer border border-white
                   ${data.isBookmarked ? "animate-fade-out" : "animate-fade-in"}`}
-                onClick={onSave}
+                onClick={() => saveStoredMedia(data)}
               />
             )}
           </div>

@@ -19,10 +19,12 @@ export default function useLocalStorage() {
   function saveStoredMedia(media: MediaItem) {
     if (media.isBookmarked) {
       media.isBookmarked = false;
-      setStoredMedia(storedMedia.filter((item) => item.imdbID != media.imdbID));
+      setStoredMedia((items) =>
+        items.filter((item) => item.imdbID != media.imdbID),
+      );
     } else {
       media.isBookmarked = true;
-      setStoredMedia([...storedMedia, media]);
+      setStoredMedia((items) => [...items, media]);
     }
   }
 

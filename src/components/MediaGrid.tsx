@@ -1,20 +1,15 @@
-import { useContext } from "react";
 import type { MediaItem } from "../types/types";
 import MediaCard from "./MediaCard";
+import { useContext } from "react";
 import { AppContext } from "../contexts/AppContext";
 
 interface MediaGridProps {
   data: MediaItem[];
-  onSaveData: (item: MediaItem) => void;
   onSelect: (item: MediaItem) => void;
 }
 
-export default function MediaGrid({
-  data,
-  onSaveData,
-  onSelect,
-}: MediaGridProps) {
-  const { storedMedia } = useContext(AppContext);
+export default function MediaGrid({ data, onSelect }: MediaGridProps) {
+  const { storedMedia, saveStoredMedia } = useContext(AppContext);
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
@@ -28,7 +23,7 @@ export default function MediaGrid({
             data={movie}
             type="feed"
             key={movie.imdbID}
-            onSave={() => onSaveData(movie)}
+            onSave={() => saveStoredMedia(movie)}
             onSelect={() => onSelect(movie)}
           />
         );
