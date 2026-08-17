@@ -1,15 +1,15 @@
 import { FaArrowLeft } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
-import getYear from "../functions/getYear";
 import type { MediaItem } from "../types/types";
 import GenreTag from "./GenreTag";
 import { MdBookmark, MdBookmarkBorder } from "react-icons/md";
 import useAnimationUnmount from "../hooks/useAnimationUnmount";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { AppContext } from "../contexts/AppContext";
 import getPosterUrl from "../functions/getPosterUrl";
 import getMediaTitle from "../functions/getMediaTitle";
 import getMediaGenres from "../functions/getMediaGenres";
+import MediaRecommendations from "./MediaRecommendations";
 
 interface MediaDetailsProps {
   data: MediaItem;
@@ -17,11 +17,14 @@ interface MediaDetailsProps {
 }
 
 export default function MediaDetails({ data, onClose }: MediaDetailsProps) {
+  const [currentMedia, setCurrentMedia] = useState<MediaItem | null>(null);
   const { saveStoredMedia } = useContext(AppContext);
   const { isClosing, onClosing, handleAnimationEnd } =
     useAnimationUnmount(onClose);
 
-  return (
+  return currentMedia ? (
+    <MediaDetails data={currentMedia} onClose={() => setCurrentMedia(null)} />
+  ) : (
     <div
       className={`flex flex-col flex-1 w-full lg:justify-center items-stretch relative rounded-2xl overflow-hidden py-5
                 ${isClosing ? "animate-fade-out" : "animate-fade-in"}`}
@@ -43,15 +46,12 @@ export default function MediaDetails({ data, onClose }: MediaDetailsProps) {
       ></div>
       <div
         className="flex flex-col justify-end lg:justify-center items-start flex-1 animate-fade-in
-        lg:w-1/2 lg:h-1/3 z-3 pb-50 lg:p-0 lg:pl-50 gap-4 lg:gap-10 p-3 "
+        lg:w-1/2 lg:h-1/3 z-3 lg:p-0 lg:pl-50 gap-4 lg:gap-10 p-3"
       >
-        <span className="text-white text-4xl lg:text-6xl wrap-normal font-bold">
+        <span className="text-white text-4xl lg:text-6xl wrap-normal font-bold line-clamp-2">
           {getMediaTitle(data)}
         </span>
         <div className="flex flex-row justify-center items-center *:text-muted gap-2">
-          <span className="text-xs lg:text-base font-semibold">
-            {getYear(data) + " | "}
-          </span>
           <div className="flex flex-row justify-center items-center gap-2">
             {getMediaGenres(data.genre_ids).map((genre) => (
               <GenreTag name={genre} key={genre} />
@@ -86,6 +86,7 @@ export default function MediaDetails({ data, onClose }: MediaDetailsProps) {
             )}
           </div>
         </div>
+        <MediaRecommendations currentMedia={data} onSelect={setCurrentMedia} />
       </div>
     </div>
   );

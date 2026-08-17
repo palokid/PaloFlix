@@ -10,9 +10,12 @@ export default function useFetchData(
   const [error, setError] = useState<string>("");
 
   useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
     async function getData() {
       try {
-        const response = await fetch(url);
+        const response = await fetch(url, { signal });
         if (!response.ok) setError("Result not found");
 
         const json: TrendingResponse = await response.json();
@@ -26,15 +29,31 @@ export default function useFetchData(
             (item) => item.media_type === "movie" || item.media_type === "tv",
           );
 
-        setData(finalData);
+        const uniqueData = Array.from(
+          new Map(
+            [...data, ...finalData].map((item) => [
+              `${item.media_type ?? "movie"}-${item.id}`,
+              item,
+            ]),
+          ).values(),
+        );
+        setData(uniqueData);
       } catch (error) {
-        console.log("Error: ", error);
+        if (error instanceof Error) {
+          if (error.name === "AbortError") return;
+          console.log("Error: ", error);
+          setError(error.message);
+        } else {
+          console.log("Unexpected Error occurred: ", String(error));
+        }
       } finally {
         setIsLoading(false);
       }
     }
     getData();
-  }, [url, type]);
+
+    return () => controller.abort();
+  }, [url]);
 
   return {
     data,

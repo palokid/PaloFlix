@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function useScroller() {
+export default function useAutoScroller(isLoading: boolean) {
   const [isPaused, setIsPaused] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    if (isLoading) return;
+
     const target = ref.current;
     if (!target) return;
 
@@ -30,7 +32,7 @@ export default function useScroller() {
       target.removeEventListener("wheel", onScroll);
       clearInterval(timeout);
     };
-  }, [ref, isPaused]);
+  }, [isPaused, isLoading]);
 
   return { ref, setIsPaused };
 }

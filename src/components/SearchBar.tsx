@@ -23,7 +23,7 @@ export default function SearchBar({
       }
     }
     leave();
-  }, [onSearch, query]);
+  }, [query]);
 
   return (
     <div className="flex flex-row justify-start items-start w-full gap-4">

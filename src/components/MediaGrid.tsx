@@ -12,7 +12,7 @@ export default function MediaGrid({ data, onSelect }: MediaGridProps) {
   const { storedMedia, saveStoredMedia } = useContext(AppContext);
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
       {data.map((movie) => {
         if (storedMedia.find((value) => value.id === movie.id)) {
           movie.is_bookmarked = true;
