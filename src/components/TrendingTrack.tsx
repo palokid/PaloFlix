@@ -1,18 +1,14 @@
 import { useContext, useState } from "react";
 import MediaCard from "./MediaCard";
 import { AppContext } from "../contexts/AppContext";
-import type { MediaItem } from "../types/types";
 import useFetchData from "../hooks/useFetchData";
 import getTrendingDataUrl from "../functions/getTrendingDataUrl";
 import LoadingWidget from "./LoadingWidget";
 import useAutoScroller from "../hooks/useAutoScroller";
 import ErrorWidget from "./ErrorWidget";
+import useTrackPager from "../hooks/useTrackPager";
 
-interface TrendingTrackProps {
-  onSelect: (item: MediaItem) => void;
-}
-
-export default function TrendingTrack({ onSelect }: TrendingTrackProps) {
+export default function TrendingTrack() {
   const [page, setPage] = useState(1);
   const { data, isLoading, error } = useFetchData(
     getTrendingDataUrl(page),
@@ -20,20 +16,20 @@ export default function TrendingTrack({ onSelect }: TrendingTrackProps) {
   );
   const { storedMedia, saveStoredMedia } = useContext(AppContext);
   const { ref, setIsPaused } = useAutoScroller(isLoading);
+  useTrackPager(ref, setPage);
 
   return (
-    <div className="flex flex-col justify-center items-start gap-4 w-full max-h-fit">
+    <div className="flex flex-col justify-stretch items-stretch gap-4 w-full">
       <span className="text-white text-2xl font-bold">Trending</span>
       {error ? (
-        <ErrorWidget onRetry={() => setPage((value) => value + 1)} />
+        <ErrorWidget />
       ) : isLoading ? (
         <LoadingWidget />
       ) : (
         <div
-          className="flex flex-row overflow-x-auto justify-start items-center gap-5 w-full p-3 rounded-2xl"
+          className="flex flex-row overflow-x-auto justify-start items-stretch gap-5 w-full p-4 rounded-2xl"
           onPointerEnter={() => setIsPaused(true)}
           onPointerLeave={() => setIsPaused(false)}
-          onScrollEnd={() => setPage((value) => value + 1)}
           ref={ref}
         >
           {data.map((item) => {
@@ -46,7 +42,6 @@ export default function TrendingTrack({ onSelect }: TrendingTrackProps) {
                 type="trending"
                 key={item.id}
                 onSave={() => saveStoredMedia(item)}
-                onSelect={() => onSelect(item)}
               />
             );
           })}

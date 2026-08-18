@@ -1,36 +1,43 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import useFetchData from "../hooks/useFetchData";
 import { AppContext } from "../contexts/AppContext";
 import LoadingWidget from "./LoadingWidget";
 import useAutoScroller from "../hooks/useAutoScroller";
 import MediaCard from "./MediaCard";
-import type { MediaItem } from "../types/types";
 import getRecommendationsUrl from "../functions/getRecommendationsUrl";
 import ErrorWidget from "./ErrorWidget";
-import useInfinitePagination from "../hooks/useInfinitePagination";
+import useTrackPager from "../hooks/useTrackPager";
 
 interface MediaRecommendationsProps {
-  currentMedia: MediaItem;
-  onSelect: (item: MediaItem) => void;
+  type: "movie" | "tv";
+  id: string;
 }
 
 export default function MediaRecommendations({
-  currentMedia,
-  onSelect,
+  type,
+  id,
 }: MediaRecommendationsProps) {
-  const { page, setPage } = useInfinitePagination(1);
+  const [page, setPage] = useState(1);
+  useEffect(() => {
+    function onReset() {
+      setPage(1);
+    }
+    onReset();
+  }, [id, type]);
+
   const { data, isLoading, error } = useFetchData(
-    getRecommendationsUrl(currentMedia.media_type, currentMedia.id, page),
-    currentMedia.media_type,
+    getRecommendationsUrl(type, id, page),
+    type,
   );
   const { ref, setIsPaused } = useAutoScroller(isLoading);
   const { storedMedia, saveStoredMedia } = useContext(AppContext);
+  useTrackPager(ref, setPage);
 
   return (
     <div className="flex flex-col justify-center items-start gap-4 w-full max-h-fit">
       <span className="text-2xl text-white font-bold">Similar content</span>
       {error ? (
-        <ErrorWidget onRetry={() => setPage((value) => value + 1)} />
+        <ErrorWidget />
       ) : isLoading ? (
         <LoadingWidget />
       ) : (
@@ -38,7 +45,6 @@ export default function MediaRecommendations({
           className="flex flex-row overflow-x-auto justify-start items-center gap-5 w-full p-3 rounded-2xl"
           onPointerEnter={() => setIsPaused(true)}
           onPointerLeave={() => setIsPaused(false)}
-          onScrollEnd={() => setPage((value) => value + 1)}
           ref={ref}
         >
           {data.map((item) => {
@@ -48,10 +54,9 @@ export default function MediaRecommendations({
             return (
               <MediaCard
                 data={item}
-                type="trending"
+                type="recommendation"
                 key={item.id}
                 onSave={() => saveStoredMedia(item)}
-                onSelect={() => onSelect(item)}
               />
             );
           })}

@@ -1,7 +1,6 @@
 import getQueryUrl from "../functions/getQueryUrl";
 import useFetchData from "../hooks/useFetchData";
 import useInfinitePagination from "../hooks/useInfinitePagination";
-import type { MediaItem } from "../types/types";
 import ErrorWidget from "./ErrorWidget";
 import LoadingWidget from "./LoadingWidget";
 import MediaGrid from "./MediaGrid";
@@ -9,15 +8,10 @@ import MediaGrid from "./MediaGrid";
 interface SearchWidgetProps {
   type: "movie" | "tv" | "multi";
   query: string;
-  onSelect: (item: MediaItem) => void;
 }
 
-export default function SearchWidget({
-  type,
-  query,
-  onSelect,
-}: SearchWidgetProps) {
-  const { page, setPage } = useInfinitePagination(1);
+export default function SearchWidget({ type, query }: SearchWidgetProps) {
+  const { page } = useInfinitePagination(1);
   const { data, isLoading, error } = useFetchData(
     getQueryUrl(query, type, page),
     type,
@@ -39,11 +33,11 @@ export default function SearchWidget({
         </span>
       ) : null}
       {error ? (
-        <ErrorWidget onRetry={() => setPage((value) => value + 1)} />
+        <ErrorWidget />
       ) : isLoading ? (
         <LoadingWidget />
       ) : (
-        <MediaGrid data={data} onSelect={onSelect} />
+        <MediaGrid data={data} />
       )}
     </div>
   );

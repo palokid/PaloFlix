@@ -5,10 +5,9 @@ import { AppContext } from "../contexts/AppContext";
 
 interface MediaGridProps {
   data: MediaItem[];
-  onSelect: (item: MediaItem) => void;
 }
 
-export default function MediaGrid({ data, onSelect }: MediaGridProps) {
+export default function MediaGrid({ data }: MediaGridProps) {
   const { storedMedia, saveStoredMedia } = useContext(AppContext);
 
   return (
@@ -24,7 +23,6 @@ export default function MediaGrid({ data, onSelect }: MediaGridProps) {
             type="feed"
             key={movie.id}
             onSave={() => saveStoredMedia(movie)}
-            onSelect={() => onSelect(movie)}
           />
         );
       })}

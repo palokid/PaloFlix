@@ -1,11 +1,11 @@
+import { Link } from "react-router-dom";
+
 interface ErrorWidgetProps {
-  onRetry: () => void;
   title?: string;
   message?: string;
 }
 
 export default function ErrorWidget({
-  onRetry,
   title = "Failed to load content",
   message = "Something went wrong while fetching data. Check your connection and try again.",
 }: ErrorWidgetProps) {
@@ -36,11 +36,8 @@ export default function ErrorWidget({
           <p className="text-gray-400 text-xs leading-relaxed">{message}</p>
         </div>
 
-        {onRetry && (
-          <button
-            onClick={onRetry}
-            className="mt-1 flex items-center justify-center gap-2 px-5 py-2.5 w-full text-xs font-medium text-white bg-red-600 hover:bg-red-500 rounded-xl transition-all duration-200 active:scale-95 shadow-lg shadow-red-600/20 cursor-pointer"
-          >
+        <Link to="/home">
+          <button className="mt-1 flex items-center justify-center gap-2 px-5 py-2.5 w-full text-xs font-medium text-white bg-red-600 hover:bg-red-500 rounded-xl transition-all duration-200 active:scale-95 shadow-lg shadow-red-600/20 cursor-pointer">
             <svg
               className="w-4 h-4"
               fill="none"
@@ -54,9 +51,9 @@ export default function ErrorWidget({
                 d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
               />
             </svg>
-            Try Again
+            Click to go to home
           </button>
-        )}
+        </Link>
       </div>
     </div>
   );

@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
-export default function useInfinitePagination(inittialValue: number) {
-  const [page, setPage] = useState(inittialValue);
-
+export default function useInfinitePagination(initialValue: number) {
+  const [page, setPage] = useState(initialValue);
   useEffect(() => {
     function onScrollEnd() {
       setPage((page) => page + 1);
