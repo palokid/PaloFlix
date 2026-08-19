@@ -21,8 +21,8 @@ export default function MediaCard({ data, type, onSave }: MediaCardProps) {
       return (
         <div
           className="flex flex-col justify-between items-stretch animate-fade-in flex-1 w-full h-100 md:h-110 lg:h-120 aspect-2/3
-          rounded-xl p-2 select-none cursor-pointer hover:bg-dark-surface transition-all hover:ring-3 hover:ring-muted
-          ease-in-out hover:scale-105 relative"
+          rounded-xl p-2 select-none cursor-pointer transition-all hover:ring-3 hover:ring-app-border
+          ease-in-out hover:scale-105 relative border-2 border-app-border hover:border-app-accent"
         >
           <Link
             to={`/media/${data.media_type}/${data.id}`}
@@ -41,13 +41,13 @@ export default function MediaCard({ data, type, onSave }: MediaCardProps) {
           <div className="absolute inset-y-0 right-0 flex flex-row justify-end size-fit p-2">
             {data.is_bookmarked ? (
               <MdBookmark
-                className={`text-white bg-black/50 size-10 rounded-full p-2 
+                className={`text-app-accent bg-black/50 size-10 rounded-full p-2 
                 ${data.is_bookmarked ? "animate-fade-in" : "animate-fade-out"}`}
                 onClick={onSave}
               />
             ) : (
               <MdBookmarkBorder
-                className={`text-white bg-black/50 size-10 rounded-full p-2 
+                className={`text-app-text bg-black/50 size-10 rounded-full p-2 
                 ${data.is_bookmarked ? "animate-fade-out" : "animate-fade-in"}`}
                 onClick={onSave}
               />
@@ -57,12 +57,12 @@ export default function MediaCard({ data, type, onSave }: MediaCardProps) {
             className="absolute bottom-0 left-0 flex flex-col max-w-2/3 bg-black/30 rounded-xl
             m-2 p-2 cursor-pointer overflow-hidden"
           >
-            <div className="flex flex-row justify-start items-center *:text-white *:text-xs lg:*:text-base">
+            <div className="flex flex-row justify-start items-center *:text-app-text *:text-xs lg:*:text-base">
               <span>{getYear(data)}</span>
               <LuDot />
               <span>{capitalize(data)}</span>
             </div>
-            <span className="text-white font-bold text-md lg:text-xl line-clamp-1">
+            <span className="text-app-text font-bold text-md lg:text-xl line-clamp-1">
               {getMediaTitle(data)}
             </span>
           </div>
@@ -71,8 +71,8 @@ export default function MediaCard({ data, type, onSave }: MediaCardProps) {
     case "feed":
       return (
         <div
-          className="flex flex-col justify-between overflow-clip rounded-2xl select-none animate-fade-in
-          hover:bg-dark-surface transition-all ease-in-out hover:scale-105 relative hover:ring-3 hover:ring-muted"
+          className="flex flex-col justify-between overflow-clip rounded-2xl select-none animate-fade-in border-2 border-app-border
+           hover:bg-app-accent transition-all ease-in-out hover:scale-105 relative hover:ring-3 hover:ring-app-border"
         >
           <Link
             to={`/media/${data.media_type}/${data.id}`}
@@ -90,13 +90,13 @@ export default function MediaCard({ data, type, onSave }: MediaCardProps) {
           <div className="absolute inset-y-0 right-0 flex flex-row justify-end size-fit p-4">
             {data.is_bookmarked ? (
               <MdBookmark
-                className={`text-white bg-black/50 size-10 rounded-full p-2 cursor-pointer
+                className={`text-app-accent bg-black/50 size-10 rounded-full p-2 cursor-pointer
                   ${data.is_bookmarked ? "animate-fade-in" : "animate-fade-out"}`}
                 onClick={onSave}
               />
             ) : (
               <MdBookmarkBorder
-                className={`text-white bg-black/50 size-10 rounded-full p-2 cursor-pointer
+                className={`text-app-text bg-black/50 size-10 rounded-full p-2 cursor-pointer
                   ${data.is_bookmarked ? "animate-fade-out" : "animate-fade-in"}`}
                 onClick={onSave}
               />
@@ -107,12 +107,12 @@ export default function MediaCard({ data, type, onSave }: MediaCardProps) {
             state={{ backgroundLocation: location }}
           >
             <div className="flex flex-col w-fit rounded-xl p-2 gap-1 cursor-pointer">
-              <div className="flex flex-row justify-start items-center *:text-white *:text-base md:*:text-base">
+              <div className="flex flex-row justify-start items-center *:text-app-text *:text-base md:*:text-base">
                 <span>{getYear(data)}</span>
                 <LuDot />
                 <span>{capitalize(data)}</span>
               </div>
-              <span className="text-white font-bold text-sm md:text-xl whitespace-nowrap text-ellipsis">
+              <span className="text-app-text font-bold text-sm md:text-xl whitespace-nowrap text-ellipsis">
                 {getMediaTitle(data)}
               </span>
             </div>
@@ -123,8 +123,8 @@ export default function MediaCard({ data, type, onSave }: MediaCardProps) {
       return (
         <div
           className="flex flex-col justify-between items-stretch animate-fade-in flex-1 w-full h-50 md:h-55 lg:h-60 aspect-2/3
-          rounded-xl p-2 select-none cursor-pointer hover:bg-dark-surface transition-all hover:ring-3 hover:ring-muted
-          ease-in-out hover:scale-105 relative"
+          rounded-xl p-2 select-none cursor-pointer hover:bg-app-accent transition-all hover:ring-3 hover:ring-app-border
+          ease-in-out hover:scale-105 relative border-2 border-app-border hover:border-app-accent"
         >
           <Link
             to={`/media/${data.media_type}/${data.id}`}
@@ -142,13 +142,13 @@ export default function MediaCard({ data, type, onSave }: MediaCardProps) {
           <div className="absolute inset-y-0 right-0 flex flex-row justify-end size-fit p-2">
             {data.is_bookmarked ? (
               <MdBookmark
-                className={`text-white bg-black/50 size-10 rounded-full p-2
+                className={`text-app-accent bg-black/50 size-10 rounded-full p-2
                 ${data.is_bookmarked ? "animate-fade-in" : "animate-fade-out"}`}
                 onClick={onSave}
               />
             ) : (
               <MdBookmarkBorder
-                className={`text-white bg-black/50 size-10 rounded-full p-2
+                className={`text-app-text bg-black/50 size-10 rounded-full p-2
                 ${data.is_bookmarked ? "animate-fade-out" : "animate-fade-in"}`}
                 onClick={onSave}
               />

@@ -27,9 +27,9 @@ export default function SearchBar({
 
   return (
     <div className="flex flex-row justify-start items-start w-full gap-4">
-      <IoSearch className="size-7 text-white" />
+      <IoSearch className="size-7 text-app-text" />
       <input
-        className="text-white text-xl outline-none w-full"
+        className="text-app-text text-xl outline-none w-full"
         placeholder={placeholder}
         onChange={(e) => onSearch(e.target.value)}
         ref={inputRef}

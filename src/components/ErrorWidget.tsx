@@ -14,7 +14,7 @@ export default function ErrorWidget({
       className="flex flex-col justify-center items-center flex-1 w-full
       min-h-65 p-4"
     >
-      <div className="flex flex-col justify-center items-center max-w-sm w-full bg-slate-900/60 border border-white/10 backdrop-blur-md rounded-2xl p-6 text-center shadow-xl gap-4">
+      <div className="flex flex-col justify-center items-center max-w-sm w-full bg-app-surface/60 border border-white/10 backdrop-blur-md rounded-2xl p-6 text-center shadow-xl gap-4">
         <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-full text-red-400">
           <svg
             className="w-6 h-6"

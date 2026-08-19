@@ -20,7 +20,7 @@ export default function BookmarksPage() {
             onSearch={(value: string) => setQuery(value)}
           />
           <div className="flex flex-col justify-center items-stretch gap-4 w-full">
-            <span className="text-white text-2xl font-bold">
+            <span className="text-app-text text-2xl font-bold">
               Bookmarked Movies
             </span>
             <MediaGrid
@@ -28,7 +28,7 @@ export default function BookmarksPage() {
             />
           </div>
           <div className="flex flex-col justify-center items-stretch gap-4 w-full">
-            <span className="text-white text-2xl font-bold">
+            <span className="text-app-text text-2xl font-bold">
               Bookmarked TV Series
             </span>
             <MediaGrid

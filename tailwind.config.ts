@@ -3,16 +3,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        accent: {
-          DEFAULT: "#FC4747", // Vibrant Red/Coral
-          hover: "#FF6B6B",
-        },
-        dark: {
-          bg: "#10141E", // Deepest Navy (Main canvas)
-          surface: "#161D2F", // Slate Blue (Sidebar / Containers)
-        },
-        muted: {
-          DEFAULT: "#5A698F", // Soft Grayish Blue (Inactive states & secondary text)
+        app: {
+          bg: "var(--bg-primary)",
+          surface: "var(--bg-surface)",
+          text: "var(--text-primary)",
+          muted: "var(--text-muted)",
+          accent: "var(--accent)",
+          border: "var(--border)",
         },
       },
     },

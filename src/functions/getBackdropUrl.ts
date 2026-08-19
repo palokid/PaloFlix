@@ -7,7 +7,7 @@ export default function getBackdropUrl(
   size: BackdropSize = "w1280",
 ): string {
   if (!data.backdrop_path) {
-    return "/images/backdrop-placeholder.png";
+    return "/placeholder-poster.png";
   }
 
   return `https://image.tmdb.org/t/p/${size}${data.backdrop_path}`;

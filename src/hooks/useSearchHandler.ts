@@ -8,13 +8,13 @@ export default function useSearchHandler() {
 
   useEffect(() => {
     function onReset() {
-      if (query === "") setSearchParams({}, { replace: true });
+      if (!query) setSearchParams({}, { replace: true });
     }
     onReset();
   }, [query, setSearchParams]);
 
   return {
-    query,
+    query: query ? query : "",
     setQuery: (value: string) =>
       setSearchParams({ q: value }, { replace: true }),
   };

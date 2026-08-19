@@ -6,12 +6,16 @@ import { AppContext } from "../contexts/AppContext";
 import MediaBrowserPage from "../pages/MediaBrowserPage";
 import { Navigate, Route, Routes } from "react-router-dom";
 import MediaDetailsPage from "../pages/MediaDetailsPage";
+import SettingsPage from "../pages/SettingsPage";
 
 export default function App() {
-  const { storedMedia, saveStoredMedia } = useLocalStorage();
+  const { storedMedia, saveStoredMedia, settings, saveSettings } =
+    useLocalStorage();
 
   return (
-    <AppContext.Provider value={{ storedMedia, saveStoredMedia }}>
+    <AppContext.Provider
+      value={{ storedMedia, saveStoredMedia, settings, saveSettings }}
+    >
       <div className="min-h-screen w-full bg-dark-bg flex flex-col lg:flex-row lg:p-4 items-stretch">
         <div className="lg:h-full lg:w-15 w-full h-15">
           <NavigationBar />
@@ -40,6 +44,7 @@ export default function App() {
               }
             />
             <Route path="/bookmarks" element={<BookmarksPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
             <Route path="/media/:type/:id" element={<MediaDetailsPage />} />
             <Route path="*" element={<Navigate to="/home" replace />} />
           </Routes>

@@ -20,7 +20,7 @@ export default function SearchWidget({ type, query }: SearchWidgetProps) {
   return (
     <div className="flex flex-col flex-1 w-full gap-5">
       {query ? (
-        <span className="text-white text-2xl">
+        <span className="text-app-text text-2xl">
           {data.length ? (
             <>
               Found {data.length} results for <q>{query}</q>

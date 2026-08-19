@@ -1,6 +1,6 @@
-export interface OMDbRating {
-  Source: string;
-  Value: string;
+export interface Genre {
+  id: number;
+  name: string;
 }
 
 export interface MediaItem {
@@ -12,6 +12,7 @@ export interface MediaItem {
   vote_average: number;
   vote_count: number;
   genre_ids: number[];
+  genres: Genre[];
   popularity: number;
 
   // Movie specific fields
@@ -24,10 +25,6 @@ export interface MediaItem {
 
   is_bookmarked?: boolean;
 }
-export interface MediaCollection {
-  trending: MediaItem[];
-  feed: MediaItem[];
-}
 
 export interface TrendingResponse {
   page: number;
@@ -37,3 +34,29 @@ export interface TrendingResponse {
 }
 
 export type Page = "home" | "movies" | "tv-series" | "bookmarks";
+
+export const themes = [
+  "theme-mocha",
+  "theme-berserk",
+  "theme-rem",
+  "theme-tokyo-night",
+  "theme-dracula",
+  "theme-cyberpunk",
+  "theme-emerald",
+  "theme-kanagawa",
+  "theme-nord",
+] as const;
+export type Theme = (typeof themes)[number];
+export interface ThemeColors {
+  primary: string;
+  surface: string;
+  text: string;
+  muted: string;
+  accent: string;
+  border: string;
+}
+
+export interface Settings {
+  theme: Theme;
+  profile_picture: string;
+}

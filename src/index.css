@@ -1,14 +1,108 @@
 @import "tailwindcss";
 
-@theme {
-  --color-accent: #fc4747;
-  --color-accent-hover: #ff6b6b;
-  --color-dark-bg: #10141e;
-  --color-dark-surface: #161d2f;
-  --color-muted: #5a698f;
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+  :root,
+  theme-mocha {
+    --bg-primary: #1e1e2e;
+    --bg-surface: #181825;
+    --text-primary: #cdd6f4;
+    --text-muted: #a6adc8;
+    --accent: #cba6f7;
+    --border: #313244;
+  }
 
-  --animate-fade-in: fade-in forwards ease-out 300ms;
-  --animate-fade-out: fade-out forwards ease-in 300ms;
+  .theme-berserk {
+    --bg-primary: #0a0a0a;
+    --bg-surface: #121212;
+    --text-primary: #ffffff;
+    --text-muted: #888888;
+    --accent: #e50914;
+    --border: #262626;
+  }
+
+  .theme-rem {
+    --bg-primary: #0f172a;
+    --bg-surface: #1e293b;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --border: #334155;
+  }
+  .theme-tokyo-night {
+    --bg-primary: #1a1b26;
+    --bg-surface: #16161e;
+    --text-primary: #a9b1d6;
+    --text-muted: #565f89;
+    --accent: #7aa2f7;
+    --border: #292e42;
+  }
+
+  /* Theme: Dracula */
+  .theme-dracula {
+    --bg-primary: #282a36;
+    --bg-surface: #21222c;
+    --text-primary: #f8f8f2;
+    --text-muted: #6272a4;
+    --accent: #ff79c6;
+    --border: #44475a;
+  }
+
+  /* Theme: Cyberpunk Neon */
+  .theme-cyberpunk {
+    --bg-primary: #0d0f18;
+    --bg-surface: #151828;
+    --text-primary: #ffffff;
+    --text-muted: #787e9d;
+    --accent: #ffe600;
+    --border: #23283d;
+  }
+
+  /* Theme: Emerald Obsidian */
+  .theme-emerald {
+    --bg-primary: #0b130e;
+    --bg-surface: #121f17;
+    --text-primary: #ecfdf5;
+    --text-muted: #6ee7b7;
+    --accent: #10b981;
+    --border: #1e3a2b;
+  }
+
+  /* Theme: Kanagawa Warm */
+  .theme-kanagawa {
+    --bg-primary: #1f1f28;
+    --bg-surface: #16161d;
+    --text-primary: #dcd7ba;
+    --text-muted: #717c7c;
+    --accent: #ffa066;
+    --border: #2a2a37;
+  }
+
+  /* Theme: Nord Frost */
+  .theme-nord {
+    --bg-primary: #2e3440;
+    --bg-surface: #242933;
+    --text-primary: #eceff4;
+    --text-muted: #d8dee9;
+    --accent: #88c0d0;
+    --border: #3b4252;
+  }
+}
+
+@theme {
+  --color-app-bg: var(--bg-primary);
+  --color-app-surface: var(--bg-surface);
+  --color-app-text: var(--text-primary);
+  --color-app-muted: var(--text-muted);
+  --color-app-accent: var(--accent);
+  --color-app-border: var(--border);
+
+  --animate-fade-in: fade-in 300ms ease-out forwards;
+  --animate-fade-out: fade-out 300ms ease-in forwards;
 
   @keyframes fade-in {
     from {
@@ -30,14 +124,10 @@
 }
 
 * {
-  /* Hide scrollbar for Chrome, Safari, Opera, and newer Edge */
+  transition: all 200ms;
   &::-webkit-scrollbar {
     display: none;
   }
-
-  /* Hide scrollbar for Firefox */
   scrollbar-width: none;
-
-  /* Hide scrollbar for Internet Explorer and legacy Edge */
   -ms-overflow-style: none;
 }

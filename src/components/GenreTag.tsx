@@ -5,8 +5,8 @@ interface GenreTagProps {
 export default function GenreTag({ name }: GenreTagProps) {
   return (
     <span
-      className="text-white text-sm lg:text-base bg-muted hover:bg-accent-hover rounded-xl px-2 py-1 select-none
-      transition-all ease-in"
+      className="text-app-text text-sm lg:text-base bg-app-bg hover:bg-app-accent rounded-xl px-2 py-1 select-none
+      transition-all ease-in border border-app-border"
     >
       {name.trim()}
     </span>

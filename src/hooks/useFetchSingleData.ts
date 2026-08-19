@@ -2,7 +2,10 @@ import { useEffect, useState } from "react";
 import type { MediaItem } from "../types/types";
 import getMediaUrl from "../functions/getMediaUrl";
 
-export default function useFetchSingleData(type: "movie" | "tv", id: string) {
+export default function useFetchSingleData(
+  type: "movie" | "tv" | "",
+  id: string,
+) {
   const [data, setData] = useState<MediaItem>({} as MediaItem);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string>("");
