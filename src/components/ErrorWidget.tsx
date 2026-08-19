@@ -10,12 +10,9 @@ export default function ErrorWidget({
   message = "Something went wrong while fetching data. Check your connection and try again.",
 }: ErrorWidgetProps) {
   return (
-    <div
-      className="flex flex-col justify-center items-center flex-1 w-full
-      min-h-65 p-4"
-    >
-      <div className="flex flex-col justify-center items-center max-w-sm w-full bg-app-surface/60 border border-white/10 backdrop-blur-md rounded-2xl p-6 text-center shadow-xl gap-4">
-        <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-full text-red-400">
+    <div className="flex flex-col justify-center items-center flex-1 w-full min-h-65 p-4">
+      <div className="flex flex-col justify-center items-center max-w-sm w-full bg-app-surface/60 border border-app-border backdrop-blur-md rounded-2xl p-6 text-center shadow-xl gap-4">
+        <div className="p-3 bg-app-accent/10 border border-app-accent/20 rounded-full text-app-accent">
           <svg
             className="w-6 h-6"
             fill="none"
@@ -32,12 +29,12 @@ export default function ErrorWidget({
         </div>
 
         <div className="flex flex-col gap-1">
-          <h3 className="text-white text-base font-semibold">{title}</h3>
-          <p className="text-gray-400 text-xs leading-relaxed">{message}</p>
+          <h3 className="text-app-text text-xl font-semibold">{title}</h3>
+          <p className="text-app-muted text-base leading-relaxed">{message}</p>
         </div>
 
-        <Link to="/home">
-          <button className="mt-1 flex items-center justify-center gap-2 px-5 py-2.5 w-full text-xs font-medium text-white bg-red-600 hover:bg-red-500 rounded-xl transition-all duration-200 active:scale-95 shadow-lg shadow-red-600/20 cursor-pointer">
+        <Link to="/home" className="w-full">
+          <button className="mt-1 flex items-center justify-center gap-2 px-5 py-2.5 w-full text-xs font-medium text-app-text bg-app-accent hover:opacity-90 rounded-xl transition-all duration-200 active:scale-95 shadow-lg shadow-app-accent/20 cursor-pointer">
             <svg
               className="w-4 h-4"
               fill="none"
